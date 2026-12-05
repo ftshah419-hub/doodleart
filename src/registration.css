@@ -1,0 +1,911 @@
+/* Scoped styles for the Little Picassos Registration Page */
+.reg-root {
+  font-family: "Nunito", sans-serif;
+  color: #30223B;
+
+  --purple: #43245D;
+  --purple-mid: #70428F;
+  --purple-light: #8954B4;
+  --lavender: #EDE5F3;
+}
+
+.reg-root * {
+  box-sizing: border-box;
+}
+
+.reg-root button,
+.reg-root input,
+.reg-root select,
+.reg-root textarea {
+  font: inherit;
+}
+
+/* MAIN BACKGROUND */
+.reg-root .page-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 36px clamp(20px, 4vw, 68px) 44px;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 8%,
+      rgba(158, 93, 190, .55),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 96% 82%,
+      rgba(168, 104, 214, .62),
+      transparent 30%
+    ),
+    linear-gradient(
+      125deg,
+      #54286F 0%,
+      #321743 53%,
+      #4A2065 100%
+    );
+}
+
+.reg-root .ambient {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.reg-root .ambient-one {
+  width: 180px;
+  height: 180px;
+  left: -90px;
+  bottom: 7%;
+  background: rgba(187,132,235,.22);
+}
+
+.reg-root .ambient-two {
+  width: 100px;
+  height: 100px;
+  right: 4%;
+  top: 4%;
+  background: rgba(255,255,255,.08);
+}
+
+/* BACK HOME */
+.reg-root .back-home {
+  position: relative;
+  z-index: 5;
+  width: max-content;
+  margin: 0 0 12px auto;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 20px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(18px);
+
+  transition: .25s ease;
+}
+
+.reg-root .back-home:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.16);
+}
+
+/* MAIN LAYOUT */
+.reg-root .layout {
+  position: relative;
+  z-index: 1;
+
+  max-width: 1440px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns:
+    minmax(340px, .82fr)
+    minmax(600px, 1.18fr);
+
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+/* LEFT STORY PANEL */
+.reg-root .story-panel {
+  min-height: 790px;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  padding: 36px 10px 0;
+
+  color: white;
+  isolation: isolate;
+}
+
+/* FULL-BACKGROUND ARTWORK */
+.reg-root .artist-background {
+  position: absolute;
+  z-index: -1;
+
+  left: -10%;
+  right: -10%;
+  bottom: -5%;
+
+  height: 57%;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      #43245D 0%,
+      rgba(67,36,93,.18) 23%,
+      rgba(67,36,93,0) 48%,
+      rgba(67,36,93,.08) 90%,
+      #43245D 100%
+    ),
+    url("/assets/young-artist.jpg");
+
+  background-size:
+    100% 100%,
+    contain;
+
+  background-position:
+    center,
+    center bottom;
+
+  background-repeat: no-repeat;
+
+  opacity: .96;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 8%,
+      black 24%,
+      black 85%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 8%,
+      black 24%,
+      black 85%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* CAMPAIGN PILL */
+.reg-root .challenge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 22px;
+
+  color: var(--purple);
+  background: linear-gradient(110deg, #FFF, #E7C9FF);
+
+  border-radius: 999px;
+
+  letter-spacing: .17em;
+  font-size: 12px;
+  font-weight: 900;
+
+  box-shadow: 0 8px 30px rgba(222,180,255,.24);
+}
+
+/* HEADINGS */
+.reg-root .campaign-title {
+  margin: 24px 0 12px;
+
+  font-family: "Fredoka", sans-serif;
+  line-height: .83;
+  letter-spacing: -.035em;
+
+  font-size: clamp(66px, 6.7vw, 104px);
+  font-weight: 600;
+}
+
+.reg-root .campaign-title span {
+  display: block;
+  color: white;
+}
+
+.reg-root .campaign-title strong {
+  display: block;
+  font-weight: 600;
+  color: #D8AAFF;
+}
+
+.reg-root .story-tagline {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.16;
+  font-weight: 500;
+
+  margin: 10px 0 18px;
+}
+
+.reg-root .story-copy {
+  color: rgba(255,255,255,.82);
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* DECORATIVE ELEMENTS */
+.reg-root .doodle {
+  position: absolute;
+  color: rgba(255,255,255,.88);
+  font-size: 48px;
+  pointer-events: none;
+}
+
+.reg-root .doodle-crown {
+  left: 1%;
+  top: 48%;
+  transform: rotate(-20deg);
+}
+
+.reg-root .doodle-star {
+  right: 7%;
+  top: 65%;
+  color: #E8D1FF;
+  font-size: 40px;
+}
+
+.reg-root .doodle-spark {
+  right: 2%;
+  top: 46%;
+  font-size: 56px;
+}
+
+.reg-root .floating-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+
+  background: #D7A8FF;
+  box-shadow: 0 0 22px #D7A8FF;
+}
+
+.reg-root .dot-a {
+  top: 6%;
+  right: 8%;
+}
+
+.reg-root .dot-b {
+  top: 36%;
+  left: 4%;
+  width: 8px;
+  height: 8px;
+}
+
+/* FORM GLASSMORPHISM */
+.reg-root .form-wrap {
+  width: 100%;
+}
+
+.reg-root .form-glass {
+  padding: 14px;
+  border-radius: 38px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.56),
+    rgba(225,198,246,.23)
+  );
+
+  border: 1px solid rgba(255,255,255,.55);
+
+  box-shadow:
+    0 24px 70px rgba(17,4,31,.26),
+    inset 0 1px 1px rgba(255,255,255,.8);
+
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+.reg-root .form-inner {
+  padding: clamp(24px, 3vw, 42px);
+  border-radius: 29px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.96),
+    rgba(250,244,255,.90)
+  );
+
+  border: 1px solid rgba(255,255,255,.9);
+}
+
+/* FORM HEADING */
+.reg-root .form-heading h2 {
+  margin: 0;
+  color: #321846;
+
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.reg-root .form-heading p {
+  margin: 9px 0 28px;
+  color: #755B87;
+  font-size: 15px;
+}
+
+.reg-root .mobile-eyebrow {
+  display: none;
+}
+
+/* SECTION TITLES */
+.reg-root .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 0 15px;
+  color: #3F2056;
+}
+
+.reg-root .section-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.reg-root .section-icon {
+  color: #8050A6;
+  display: inline-flex;
+}
+
+.reg-root .heading-line {
+  height: 1px;
+  flex: 1;
+  background: #D8C5E6;
+}
+
+/* INPUT FIELDS */
+.reg-root .field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+
+.reg-root .field {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 52px;
+  padding: 0 15px;
+
+  border-radius: 15px;
+  border: 1px solid #E0D1EC;
+
+  background: rgba(255,255,255,.78);
+
+  box-shadow: 0 3px 8px rgba(74,35,99,.055);
+
+  transition: .2s ease;
+}
+
+.reg-root .field:focus-within {
+  border-color: #8A55B1;
+  background: white;
+
+  box-shadow: 0 0 0 3px rgba(112,66,143,.12);
+}
+
+.reg-root .field-icon {
+  flex: 0 0 auto;
+  color: #8050A6;
+  display: flex;
+}
+
+.reg-root .field input,
+.reg-root .field select,
+.reg-root .field textarea {
+  width: 100%;
+  min-width: 0;
+
+  border: 0;
+  outline: 0;
+
+  color: #43245D;
+  background: transparent;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.reg-root .field input::placeholder,
+.reg-root .field textarea::placeholder {
+  color: #8B729C;
+  opacity: 1;
+  font-weight: 600;
+}
+
+.reg-root .field select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.reg-root .field textarea {
+  resize: vertical;
+  padding: 15px 0;
+  min-height: 65px;
+}
+
+.reg-root .address-field {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.reg-root .address-field .field-icon {
+  margin-top: 15px;
+}
+
+/* SKILL SELECTION */
+.reg-root .skills-heading {
+  margin-top: 24px;
+  margin-bottom: 5px;
+}
+
+.reg-root .skills-hint {
+  margin: 0 0 12px 31px;
+  color: #8B729C;
+  font-size: 12px;
+}
+
+.reg-root .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.reg-root .skill-card {
+  position: relative;
+  min-width: 0;
+  min-height: 126px;
+
+  padding: 15px 8px 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border: 1.5px solid #DFC9EF;
+  border-radius: 17px;
+
+  cursor: pointer;
+  color: #43245D;
+  background: rgba(255,255,255,.7);
+
+  box-shadow: 0 4px 12px rgba(74,35,99,.045);
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    background .2s ease,
+    box-shadow .2s ease;
+}
+
+.reg-root .skill-card:hover {
+  transform: translateY(-3px);
+  border-color: #9C70BD;
+  box-shadow: 0 10px 20px rgba(74,35,99,.1);
+}
+
+.reg-root .skill-card.selected {
+  border-color: #70428F;
+  background: #F0E5F8;
+
+  box-shadow:
+    0 0 0 2px rgba(112,66,143,.1),
+    0 8px 18px rgba(74,35,99,.08);
+}
+
+.reg-root .skill-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 19px;
+  height: 19px;
+
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  border: 1.5px solid #C9AFD9;
+  color: white;
+  background: white;
+}
+
+.reg-root .selected .skill-check {
+  background: #70428F;
+  border-color: #70428F;
+}
+
+.reg-root .skill-art {
+  width: 50px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  color: #8050A6;
+}
+
+.reg-root .skill-art.drawing {
+  color: #A36BC4;
+  transform: rotate(-12deg);
+}
+
+.reg-root .skill-art.painting {
+  color: #9A68B5;
+}
+
+.reg-root .skill-art.calligraphy {
+  color: #684080;
+}
+
+.reg-root .skill-name {
+  font-family: "Fredoka", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reg-root .skill-description {
+  color: #967FA5;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* SUBMIT BUTTON */
+.reg-root .primary-button {
+  width: 100%;
+  min-height: 58px;
+
+  margin-top: 20px;
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  border: 0;
+  border-radius: 17px;
+
+  cursor: pointer;
+  color: white;
+
+  background: linear-gradient(
+    100deg,
+    #70428F,
+    #43245D
+  );
+
+  box-shadow:
+    0 10px 22px rgba(67,36,93,.22),
+    inset 0 1px rgba(255,255,255,.2);
+
+  font-size: 17px;
+  font-weight: 900;
+
+  transition: .2s ease;
+}
+
+.reg-root .primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+
+  box-shadow: 0 14px 28px rgba(67,36,93,.28);
+}
+
+.reg-root .form-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin: 13px 0 0;
+
+  color: #79588E;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* SUCCESS SCREEN */
+.reg-root .success-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  background: linear-gradient(135deg, #70428F, #43245D);
+}
+
+.reg-root .success-card {
+  max-width: 520px;
+  padding: 48px;
+  text-align: center;
+
+  color: #43245D;
+  border-radius: 30px;
+
+  background: rgba(255,255,255,.94);
+}
+
+.reg-root .success-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 18px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  color: white;
+  background: #70428F;
+}
+
+.reg-root .success-card h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.reg-root .success-card p {
+  color: #765F86;
+  line-height: 1.6;
+}
+
+.reg-root .success-card .primary-button {
+  max-width: 280px;
+  margin: 24px auto 0;
+}
+
+.reg-root .eyebrow {
+  letter-spacing: .12em;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+  .reg-root .page-shell {
+    padding: 24px 22px 36px;
+  }
+
+  .reg-root .layout {
+    grid-template-columns:
+      minmax(280px, .72fr)
+      minmax(520px, 1.28fr);
+
+    gap: 22px;
+  }
+
+  .reg-root .story-panel {
+    min-height: 720px;
+  }
+
+  .reg-root .campaign-title {
+    font-size: clamp(58px, 7vw, 82px);
+  }
+
+  .reg-root .form-inner {
+    padding: 26px 22px;
+  }
+
+  .reg-root .artist-background {
+    height: 52%;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+  .reg-root .page-shell {
+    padding: 18px 16px 28px;
+  }
+
+  .reg-root .back-home {
+    margin-bottom: 16px;
+    padding: 10px 15px;
+  }
+
+  .reg-root .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .reg-root .story-panel {
+    width: 100%;
+    min-height: 0;
+    padding: 10px 8px 0;
+  }
+
+  .reg-root .challenge-pill {
+    font-size: 10px;
+    padding: 9px 16px;
+  }
+
+  .reg-root .campaign-title {
+    margin: 16px 0 8px;
+    font-size: clamp(58px, 14vw, 82px);
+  }
+
+  .reg-root .story-tagline {
+    font-size: 22px;
+    margin: 6px 0 8px;
+  }
+
+  .reg-root .story-copy {
+    font-size: 13px;
+  }
+
+  .reg-root .artist-background {
+    position: relative;
+    z-index: -1;
+
+    left: auto;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    height: 270px;
+
+    margin-top: -4px;
+
+    background-size:
+      100% 100%,
+      contain;
+
+    background-position:
+      center,
+      center bottom;
+  }
+
+  .reg-root .doodle-crown {
+    left: 5%;
+    top: 46%;
+    font-size: 38px;
+  }
+
+  .reg-root .doodle-spark {
+    right: 5%;
+    top: 48%;
+    font-size: 38px;
+  }
+
+  .reg-root .doodle-star {
+    top: 58%;
+    right: 9%;
+    font-size: 28px;
+  }
+
+  .reg-root .form-glass {
+    padding: 8px;
+    border-radius: 27px;
+  }
+
+  .reg-root .form-inner {
+    padding: 24px 18px;
+    border-radius: 21px;
+  }
+
+  .reg-root .form-heading h2 {
+    font-size: 31px;
+  }
+
+  .reg-root .form-heading p {
+    font-size: 13px;
+    margin-bottom: 23px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 520px) {
+  .reg-root .page-shell {
+    padding-inline: 12px;
+  }
+
+  .reg-root .back-home {
+    font-size: 12px;
+  }
+
+  .reg-root .artist-background {
+    height: 220px;
+  }
+
+  .reg-root .form-inner {
+    padding: 22px 14px;
+  }
+
+  .reg-root .form-heading h2 {
+    font-size: 28px;
+  }
+
+  .reg-root .section-heading h3 {
+    font-size: 15px;
+  }
+
+  .reg-root .field-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reg-root .address-field {
+    grid-column: auto;
+  }
+
+  .reg-root .field {
+    min-height: 50px;
+  }
+
+  .reg-root .skills-grid {
+    gap: 7px;
+  }
+
+  .reg-root .skill-card {
+    min-height: 112px;
+    padding: 13px 4px 9px;
+  }
+
+  .reg-root .skill-art {
+    width: 42px;
+    height: 42px;
+  }
+
+  .reg-root .skill-art svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .reg-root .skill-name {
+    font-size: 14px;
+  }
+
+  .reg-root .skill-description {
+    font-size: 9px;
+  }
+
+  .reg-root .primary-button {
+    min-height: 54px;
+    font-size: 15px;
+  }
+
+  .reg-root .form-footnote {
+    font-size: 10px;
+  }
+}
